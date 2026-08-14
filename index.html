@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PIERA - Inicio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fcf9f3",
+                        "secondary-container": "#d9e1be",
+                        "on-secondary-fixed": "#171e08",
+                        "outline-variant": "#d3c3c0",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#504442",
+                        "on-primary-container": "#ae8d87",
+                        "surface-container-low": "#f6f3ed",
+                        "inverse-on-surface": "#f3f0ea",
+                        "on-primary-fixed-variant": "#5b403c",
+                        "surface-variant": "#e5e2dc",
+                        "tertiary-container": "#591215",
+                        "primary": "#271310",
+                        "on-secondary-container": "#5c6448",
+                        "primary-fixed-dim": "#e3beb8",
+                        "tertiary": "#3b0005",
+                        "tertiary-fixed-dim": "#ffb3af",
+                        "outline": "#827472",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#5a6246",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#400106",
+                        "on-background": "#1c1c18",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#424a30",
+                        "surface": "#fcf9f3",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#7c2c2c",
+                        "secondary-fixed-dim": "#c2caa8",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dee6c3",
+                        "background": "#fcf9f3",
+                        "inverse-primary": "#e3beb8",
+                        "on-surface": "#1c1c18",
+                        "surface-container": "#f0eee8",
+                        "surface-container-highest": "#e5e2dc",
+                        "on-primary-fixed": "#2b1613",
+                        "surface-container-high": "#ebe8e2",
+                        "surface-dim": "#dcdad4",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdad4",
+                        "primary-container": "#3e2723",
+                        "surface-tint": "#745853",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-tertiary-container": "#dd7774",
+                        "inverse-surface": "#31312d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-md": ["Montserrat"],
+                        "caption": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .skeleton {
+            background: linear-gradient(90deg, var(--tw-colors-surface-container) 25%, var(--tw-colors-surface-container-high) 50%, var(--tw-colors-surface-container) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        /* Custom scrollbar for horizontal lists */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .carousel-item {
+            scroll-snap-align: start;
+        }
+    </style>
+</head>
+<body class="bg-[#F9F6F0] text-[#3E2723] font-body-md min-h-screen pb-24 flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="sticky top-0 left-0 w-full flex justify-between items-center px-md py-2 bg-[#F9F6F0] shadow-sm z-40">
+<button aria-label="Menu" class="p-2 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[#3E2723]" data-icon="menu">menu</span>
+</button>
+<div class="flex flex-col items-center justify-center">
+<span class="font-display-lg text-2xl tracking-[0.2em] text-[#3E2723] uppercase">Piera</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Cart" class="p-2 relative hover:opacity-80 transition-opacity" id="top-cart-btn">
+<span class="material-symbols-outlined text-[#3E2723]" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-1 right-1 w-4 h-4 bg-[#591215] rounded-full flex items-center justify-center text-[10px] text-white hidden" id="top-cart-badge">1</span>
+</button>
+</div>
+</header>
+<!-- Main Container -->
+<main class="w-full max-w-container-max px-md pt-6">
+<!-- Filter Bar -->
+<div class="flex gap-sm overflow-x-auto hide-scrollbar py-4 mb-4" id="filter-bar">
+<button class="filter-btn px-6 py-2 rounded-full font-label-md text-label-md uppercase bg-[#3E2723] text-white whitespace-nowrap transition-colors" data-category="Todos">Todos</button>
+<button class="filter-btn px-6 py-2 rounded-full font-label-md text-label-md uppercase border border-outline text-[#3E2723] whitespace-nowrap hover:bg-[#ebe8e2] transition-colors" data-category="Vajilla">Vajilla</button>
+<button class="filter-btn px-6 py-2 rounded-full font-label-md text-label-md uppercase border border-outline text-[#3E2723] whitespace-nowrap hover:bg-[#ebe8e2] transition-colors" data-category="Tazas">Tazas</button>
+<button class="filter-btn px-6 py-2 rounded-full font-label-md text-label-md uppercase border border-outline text-[#3E2723] whitespace-nowrap hover:bg-[#ebe8e2] transition-colors" data-category="Decoración">Decoración</button>
+<button class="filter-btn px-6 py-2 rounded-full font-label-md text-label-md uppercase border border-outline text-[#3E2723] whitespace-nowrap hover:bg-[#ebe8e2] transition-colors" data-category="Bazar">Bazar</button>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-12" id="product-grid"></div>
+</main>
+<!-- Cart Slide-Over -->
+<div class="fixed inset-0 z-50 pointer-events-none" id="cart-drawer-container">
+<div class="absolute inset-0 bg-black/30 transition-opacity duration-300 pointer-events-none opacity-0" id="cart-backdrop"></div>
+<div class="absolute top-0 right-0 h-full w-[85%] max-w-md bg-[#F9F6F0] shadow-xl transform transition-transform duration-300 flex flex-col pointer-events-auto translate-x-full" id="cart-drawer">
+<div class="flex items-center justify-between p-4 border-b border-[#e5e2dc]">
+<h2 class="font-headline-md text-xl text-[#3E2723]">Tu Carrito</h2>
+<button class="p-2 hover:opacity-80 transition-opacity" id="close-cart-btn">
+<span class="material-symbols-outlined text-[#3E2723]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4" id="cart-items-container"><p class="text-[#504442] text-center mt-10">Tu carrito está vacío.</p></div>
+<div class="p-4 border-t border-[#e5e2dc] bg-[#f0eee8]">
+<div class="flex justify-between items-center mb-4">
+<span class="font-body-md text-[#504442]">Total estimado:</span>
+<span class="font-headline-sm text-lg text-[#3E2723]" id="cart-total-price">A consultar</span>
+</div>
+<button class="w-full py-3 bg-[#3E2723] text-[#F9F6F0] rounded-full font-label-md uppercase tracking-wider hover:opacity-90 transition-opacity disabled:opacity-50" disabled="" id="checkout-btn">Solicitar Info por WhatsApp</button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-xs px-sm bg-[#F9F6F0] z-40 md:hidden border-t border-[#e5e2dc]">
+<a class="flex flex-col items-center justify-center bg-[#3E2723] text-white rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home" style='font-variation-settings: "FILL" 1;'>home</span>
+<span class="font-caption text-caption">Inicio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#504442] hover:text-[#3E2723] transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search">search</span>
+<span class="font-caption text-caption">Explorar</span>
+</a>
+<button class="flex flex-col items-center justify-center text-[#504442] hover:text-[#3E2723] transition-all relative" id="bottom-cart-btn">
+<span class="material-symbols-outlined mb-1" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-caption text-caption">Carrito</span>
+<span class="absolute top-0 right-2 w-3 h-3 bg-[#591215] rounded-full text-[8px] text-white flex items-center justify-center hidden" id="bottom-cart-badge">1</span>
+</button>
+</nav>
+<!-- Product Detail Modal -->
+<div class="fixed inset-0 z-[60] pointer-events-none flex items-center justify-center p-4" id="product-modal-container">
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none" id="product-modal-backdrop"></div>
+<div class="relative w-full max-w-md bg-[#F9F6F0] rounded-xl shadow-2xl transform transition-all duration-300 scale-95 opacity-0 pointer-events-none flex flex-col max-h-[90vh] overflow-hidden" id="product-modal">
+<button class="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center bg-white/80 rounded-full shadow-sm text-[#3E2723] hover:bg-white transition-colors" id="close-modal-btn">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+<div class="w-full aspect-square bg-surface-container relative" id="modal-carousel-container">
+<!-- Images rendered via JS -->
+</div>
+<div class="p-5 overflow-y-auto flex-1">
+<h2 class="font-body-md font-medium text-lg text-[#3E2723] uppercase mb-4 whitespace-normal break-words" id="modal-product-name"></h2>
+</div>
+<div class="p-4 border-t border-[#e5e2dc] bg-[#F9F6F0]">
+<button class="w-full py-3 bg-[#3E2723] text-[#F9F6F0] rounded-full font-label-md uppercase tracking-wider hover:opacity-90 transition-opacity" id="modal-add-to-cart-btn">
+                Agregar al Carrito
+            </button>
+</div>
+</div>
+</div>
+<script>
+    // Extract products based on user prompt logic
+    const products = [
+        { id: 1, name: "CONTENEDOR DE SILICONA EXPANDIBLE PARA FRUTAS Y VERDURAS", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-15-may-2026-08_02_28-p-m-e79f8038d0210b538f17788861694779-1024-1024.webp"] },
+        { id: 2, name: "SET X3 CONTENEDORES HERMÉTICO DE ACRÍLICO", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-2-jul-2026-10_32_22-a-m-0fce529ea02f19f9da17829991560340-1024-1024.webp"] },
+        { id: 3, name: "DISPENSER PARA DETERGENTE CON PORTA ESPONJA", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/dispenser-detergente-1-9909fbd4faa0cd524f17674428385174-1024-1024.webp"] },
+        { id: 4, name: "PORTA SACHET PLÁSTICO", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/porta-sachet-coral1-ebd8f20152d81ae88d17679936854650-1024-1024.webp"] },
+        { id: 5, name: "ORGANIZADOR DE ACRÍLICO BAJO 30X20X6CM", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-10-mar-2026-01_20_56-p-m-beee5aa2053fc7b1b917731597136658-1024-1024.webp"] },
+        { id: 6, name: "CUBIERTERO EXTENSIBLE DE BAMBÚ CON 7 DIVISIONES", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-16-jun-2026-11_56_58-a-m-d2d3c8364bac99a92317816221510940-1024-1024.webp"] },
+        { id: 7, name: "SECAPLATOS ESCURRIDOR NEGRO CON MANGO DE MADERA", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-9-jul-2026-12_41_47-p-m-cf287274cc8ffd8ab117836119380031-1024-1024.webp"] },
+        { id: 8, name: "ESCURRIDOR DE PLATOS CROMADO DOS PISOS 35X36X24CM", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-17-jul-2026-03_18_22-p-m-30bee86a16d3ab3db317843124308878-1024-1024.webp"] },
+        { id: 9, name: "PORTA ROLLO METÁLICO DE PAPEL COLOR VERDE", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/porta-rollo-campbel-verde-d3e31157fbb84ed25917571052193169-1024-1024.webp"] },
+        { id: 10, name: "COLADOR PLÁSTICO CUADRADO 20CM", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-8-jun-2026-15_59_15-dbd743139b038f8c1217809451528903-1024-1024.webp"] },
+        { id: 11, name: "CUBIERTERO PLÁSTICO CON 5 DIVISIONES", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-9-jun-2026-11_33_00-a-m-9db42b9d6a32a25b9817810158856087-1024-1024.webp"] },
+        { id: 12, name: "RACK SECAPLATOS SOBRE BACHA 85CM", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-17-jul-2026-03_38_22-p-m-3dcfd641a9d178972417843135979265-1024-1024.webp"] },
+        { id: 13, name: "PAÑO ESCURRIDOR PLEGABLE 58X45CM", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-9-jul-2026-11_56_57-a-m-e20f1f44173d20c0d417836096954554-1024-1024.webp"] },
+        { id: 14, name: "ORGANIZADOR DE CUBIERTOS PARA CAJÓN DE JACINTO", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-20-may-2026-03_26_37-p-m-02d339ee599fab321117793017103722-1024-1024.webp"] },
+        { id: 15, name: "RACK PORTA TAZAS DE BAMBÚ CON BASE DE MÁRMOL", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-1-jun-2026-05_16_40-p-m-6f73ceb93f42cef53b17803450820478-1024-1024.webp"] },
+        { id: 16, name: "SECAPLATOS NEGRO PLEGABLE CON BANDEJA 43X31CM", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-9-jul-2026-12_25_30-p-m-547cb595d88acb8cf317836108740080-1024-1024.webp"] },
+        { id: 17, name: "CANASTOS ORGANIZADORES DE COCINA X3 TRIANGULARES", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-29-may-2026-05_59_03-p-m-8d974962fb46bdfc5c17800886763850-1024-1024.webp"] },
+        { id: 18, name: "ORGANIZADOR PARA CUBIERTOS DE ACERO 4 DIVISIONES", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-6-ago-2026-12_14_05-p-m-8941d4e54dcfe7682c17860294477690-1024-1024.webp"] },
+        { id: 19, name: "ORGANIZADOR BAJO MESADA DOBLE DESLIZABLE", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-13-ago-2026-09_58_38-a-m-f637c64b64127f28cc17866259311728-1024-1024.webp"] },
+        { id: 20, name: "PAVA ENLOZADA DECORADA 1.5L", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-9-may-2026-12_12_54-p-m-c6459771b23478734a17783395868332-1024-1024.webp"] },
+        { id: 21, name: "TETERA DE VIDRIO 800CC", images: ["https://acdn-us.mitiendanube.com/stores/001/131/199/products/chatgpt-image-13-ago-2026-09_29_21-a-m-bf5594fc39e76d8a1b17866246182438-1024-1024.webp"] }
+    ];
+
+    let cart = [];
+    let selectedProductId = null;
+
+    function assignCategory(productName) {
+        const lowerName = productName.toLowerCase();
+        
+        const vajillaKeywords = ["vaso", "plato", "copa", "bowl", "ensaladera", "compotera", "jarro", "jarra", "hielera", "vajilla", "cubierto", "cuchillo", "tenedor", "cuchara", "salero"];
+        if (vajillaKeywords.some(keyword => lowerName.includes(keyword))) {
+            return "Vajilla";
+        }
+        
+        const tazasKeywords = ["taza", "tazón", "pava", "tetera"];
+        if (tazasKeywords.some(keyword => lowerName.includes(keyword))) {
+            return "Tazas";
+        }
+        
+        const decoracionKeywords = ["lata", "frasco", "botella", "cesto", "bandeja", "organizador", "canasto", "rack"];
+        if (decoracionKeywords.some(keyword => lowerName.includes(keyword))) {
+            return "Decoración";
+        }
+        
+        return "Bazar";
+    }
+
+    function createProductCard(product, index) {
+        // Clean sans-serif typography for names
+        const fontClass = 'font-body-md font-medium text-[13px]';
+        const alignClass = 'text-left';
+
+        // Images HTML
+        let imagesHtml = '';
+        if (product.images.length > 1) {
+            imagesHtml = `
+                <div class="carousel-container flex w-full h-full overflow-x-auto hide-scrollbar snap-x pointer-events-none">
+                    ${product.images.map(img => `<img alt="${product.name}" class="carousel-item w-full h-full object-cover shrink-0" src="${img}"/>`).join('')}
+                </div>
+                <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1">
+                    ${product.images.map((_, i) => `<div class="w-1.5 h-1.5 rounded-full bg-black/30"></div>`).join('')}
+                </div>
+            `;
+        } else {
+            imagesHtml = `<img alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${product.images[0]}"/>`;
+        }
+
+        return `
+        <article class="flex flex-col group cursor-pointer" data-category="${assignCategory(product.name)}">
+            <div class="relative w-full aspect-[4/5] bg-surface-container mb-3 overflow-hidden rounded-lg" onclick="openModal(${product.id})">
+                ${imagesHtml}
+            </div>
+            <div class="flex justify-between items-start gap-2">
+                <div class="flex-1 ${alignClass}" onclick="openModal(${product.id})">
+                    <h2 class="${fontClass} text-[#3E2723] mb-1 leading-tight line-clamp-3 uppercase">${product.name}</h2>
+                </div>
+                <button aria-label="Añadir al carrito" onclick="addToCart(${product.id})" class="w-8 h-8 flex items-center justify-center rounded-full border border-[#3E2723] text-[#3E2723] hover:bg-[#3E2723] hover:text-white transition-colors shrink-0">
+                    <span class="material-symbols-outlined text-sm">add</span>
+                </button>
+            </div>
+        </article>
+        `;
+    }
+
+    function renderProducts(category = "Todos") {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = '';
+        
+        let displayIndex = 0;
+        products.forEach((product) => {
+            const productCategory = assignCategory(product.name);
+            if (category === "Todos" || productCategory === category) {
+                grid.innerHTML += createProductCard(product, displayIndex);
+                displayIndex++;
+            }
+        });
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            cart.push(product);
+            updateCartUI();
+        }
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        // Update badges
+        const count = cart.length;
+        const topBadge = document.getElementById('top-cart-badge');
+        const bottomBadge = document.getElementById('bottom-cart-badge');
+        
+        if (count > 0) {
+            topBadge.textContent = count;
+            topBadge.classList.remove('hidden');
+            bottomBadge.textContent = count;
+            bottomBadge.classList.remove('hidden');
+        } else {
+            topBadge.classList.add('hidden');
+            bottomBadge.classList.add('hidden');
+        }
+
+        // Update drawer content
+        const container = document.getElementById('cart-items-container');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        
+        if (count === 0) {
+            container.innerHTML = '<p class="text-[#504442] text-center mt-10">Tu carrito está vacío.</p>';
+            checkoutBtn.disabled = true;
+        } else {
+            checkoutBtn.disabled = false;
+            container.innerHTML = cart.map((item, index) => `
+                <div class="flex items-center gap-4 bg-white p-3 rounded-lg shadow-sm">
+                    <img src="${item.images[0]}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md bg-surface-container">
+                    <div class="flex-1">
+                        <h3 class="font-body-md text-sm text-[#3E2723] line-clamp-2">${item.name}</h3>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="p-2 text-[#504442] hover:text-[#93000a] transition-colors">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+    }
+    
+    // Modal Logic
+    function openModal(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        selectedProductId = productId;
+        
+        document.getElementById('modal-product-name').textContent = product.name;
+        
+        const carouselContainer = document.getElementById('modal-carousel-container');
+        if (product.images.length > 1) {
+            carouselContainer.innerHTML = `
+                <div class="carousel-container flex w-full h-full overflow-x-auto hide-scrollbar snap-x" id="modal-carousel-scroll">
+                    ${product.images.map(img => `<img class="carousel-item w-full h-full object-cover shrink-0" src="${img}" alt="${product.name}"/>`).join('')}
+                </div>
+                <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5" id="modal-carousel-dots">
+                    ${product.images.map((_, i) => `<div class="w-2 h-2 rounded-full ${i === 0 ? 'bg-black/60' : 'bg-black/20'} transition-colors duration-200"></div>`).join('')}
+                </div>
+            `;
+            
+            const scrollEl = document.getElementById('modal-carousel-scroll');
+            scrollEl.addEventListener('scroll', () => {
+                const index = Math.round(scrollEl.scrollLeft / scrollEl.offsetWidth);
+                const dots = document.getElementById('modal-carousel-dots').children;
+                for(let i=0; i<dots.length; i++) {
+                    dots[i].className = `w-2 h-2 rounded-full ${i === index ? 'bg-black/60' : 'bg-black/20'} transition-colors duration-200`;
+                }
+            });
+        } else {
+            carouselContainer.innerHTML = `<img class="w-full h-full object-cover" src="${product.images[0]}" alt="${product.name}"/>`;
+        }
+        
+        const container = document.getElementById('product-modal-container');
+        const backdrop = document.getElementById('product-modal-backdrop');
+        const modal = document.getElementById('product-modal');
+        
+        container.classList.remove('pointer-events-none');
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-100', 'pointer-events-auto');
+        modal.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+        modal.classList.add('scale-100', 'opacity-100', 'pointer-events-auto');
+    }
+
+    function closeModal() {
+        const container = document.getElementById('product-modal-container');
+        const backdrop = document.getElementById('product-modal-backdrop');
+        const modal = document.getElementById('product-modal');
+        
+        backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        modal.classList.remove('scale-100', 'opacity-100', 'pointer-events-auto');
+        modal.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+        
+        setTimeout(() => {
+            container.classList.add('pointer-events-none');
+        }, 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initial render
+        renderProducts();
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active classes and add inactive classes to all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-[#3E2723]', 'text-white');
+                    b.classList.add('border', 'border-outline', 'text-[#3E2723]', 'hover:bg-[#ebe8e2]');
+                });
+                
+                // Add active class to clicked button
+                btn.classList.remove('border', 'border-outline', 'text-[#3E2723]', 'hover:bg-[#ebe8e2]');
+                btn.classList.add('bg-[#3E2723]', 'text-white');
+
+                // Filter products
+                const category = btn.getAttribute('data-category');
+                renderProducts(category);
+            });
+        });
+
+        // Cart Drawer Logic
+        const cartDrawerContainer = document.getElementById('cart-drawer-container');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        
+        function openCart() {
+            cartDrawerContainer.classList.remove('pointer-events-none');
+            cartBackdrop.classList.remove('opacity-0');
+            cartBackdrop.classList.add('opacity-100', 'pointer-events-auto');
+            cartDrawer.classList.remove('translate-x-full');
+        }
+
+        function closeDrawer() {
+            cartBackdrop.classList.remove('opacity-100', 'pointer-events-auto');
+            cartBackdrop.classList.add('opacity-0');
+            cartDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                cartDrawerContainer.classList.add('pointer-events-none');
+            }, 300);
+        }
+
+        document.getElementById('top-cart-btn').addEventListener('click', openCart);
+        document.getElementById('bottom-cart-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            openCart();
+        });
+        document.getElementById('close-cart-btn').addEventListener('click', closeDrawer);
+        cartBackdrop.addEventListener('click', closeDrawer);
+        
+        // Modal Event Listeners
+        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+        document.getElementById('product-modal-backdrop').addEventListener('click', closeModal);
+        document.getElementById('modal-add-to-cart-btn').addEventListener('click', () => {
+            if (selectedProductId) {
+                addToCart(selectedProductId);
+                closeModal();
+                openCart(); // Optional: open cart after adding from modal
+            }
+        });
+        
+        // WhatsApp Checkout Logic
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+            let message = 'Hola, Piera, quiero más información de estos productos:\n';
+            cart.forEach(item => {
+                message += '- ' + item.name + '\n';
+            });
+            const encodedMessage = encodeURIComponent(message);
+            window.open('https://wa.me/5492346635342?text=' + encodedMessage, '_blank');
+        });
+    });
+</script>
+<script>if(typeof renderProducts === 'function') renderProducts();</script></body></html>
